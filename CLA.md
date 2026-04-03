@@ -8,8 +8,8 @@ By signing this Agreement, you accept and agree to the following terms and condi
 
 ### 1. Definitions
 
-- **"You"** (or **"Your"**) shall mean the copyright owner or legal entity authorized by the copyright owner that is making this Agreement.
-- **"Contribution"** shall mean any original work of authorship, including any modifications or additions to an existing work, that is intentionally submitted by You to the Project for inclusion in, or documentation of, any of the products owned or managed by the Project.
+*   **"You"** (or **"Your"**) shall mean the copyright owner or legal entity authorized by the copyright owner that is making this Agreement.
+*   **"Contribution"** shall mean any original work of authorship, including any modifications or additions to an existing work, that is intentionally submitted by You to the Project for inclusion in, or documentation of, any of the products owned or managed by the Project.
 
 ### 2. Grant of Copyright License
 
@@ -21,9 +21,9 @@ Subject to the terms and conditions of this Agreement, You hereby grant to the P
 
 ### 4. You Represent That
 
-- Each of Your Contributions is Your original creation.
-- You are legally entitled to grant the above license.
-- Your Contribution does not violate any agreements with Your employer or others.
+*   Each of Your Contributions is Your original creation.
+*   You are legally entitled to grant the above license.
+*   Your Contribution does not violate any agreements with Your employer or others.
 
 ### 5. Support
 
@@ -33,7 +33,7 @@ You are not expected to provide support for Your Contributions, except to the ex
 
 Your Contributions are provided "AS IS", without warranty of any kind.
 
----
+***
 
 ## How to Sign
 

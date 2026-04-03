@@ -5,9 +5,9 @@ We love to receive contributions from the community and are thrilled that you're
 ## Community
 
 Join our Discord server for discussions, support, and to connect with other contributors:
-[https://discord.gg/ewHtFk9G](https://discord.gg/ewHtFk9G)
+<https://discord.gg/ewHtFk9G>
 
----
+***
 
 ## 🏆 Top Contributor Reward
 
@@ -20,15 +20,16 @@ Join our Discord server for discussions, support, and to connect with other cont
 But that's not all — the **top contributor** will also earn a spot as one of the **Super 5 Core Members** for PersonalLearningPro. This is your chance to shape the future of this product, have a direct say in key decisions, and be recognized as a core part of the team.
 
 **How to become the top contributor:**
-- Submit high-quality pull requests
-- Fix bugs and resolve issues
-- Add meaningful new features
-- Help other contributors and review PRs
-- Improve documentation and testing
+
+*   Submit high-quality pull requests
+*   Fix bugs and resolve issues
+*   Add meaningful new features
+*   Help other contributors and review PRs
+*   Improve documentation and testing
 
 > 🎉 *Contribute, rise to the top, enjoy a burger, and join the Super 5!*
 
----
+***
 
 ## Getting Started
 
@@ -46,7 +47,7 @@ The fastest way to get a development environment running — no Node.js install 
     ```bash
     cp .env.example .env
     ```
-    Edit `.env` with your credentials. All variables are optional — see [README.md](README.md#-environment-variables) for details.
+    Edit `.env` with your credentials. All variables are optional — see [README.md](README#-environment-variables) for details.
 
 3.  **Build and run:**
     ```bash
@@ -54,7 +55,7 @@ The fastest way to get a development environment running — no Node.js install 
     docker compose up
     ```
 
-4.  Open **[http://localhost:5001](http://localhost:5001)** in your browser.
+4.  Open **<http://localhost:5001>** in your browser.
 
 > Source files are bind-mounted, so your edits are reflected immediately via hot reload — no rebuild needed for code changes.
 
@@ -84,9 +85,9 @@ Requires **Node.js v18+** and **npm**.
     npm run dev
     ```
 
-5.  Open **[http://localhost:5001](http://localhost:5001)** in your browser. Both the frontend and API are served from the same port.
+5.  Open **<http://localhost:5001>** in your browser. Both the frontend and API are served from the same port.
 
-> For a more detailed manual setup guide, see [LOCAL_SETUP.md](LOCAL_SETUP.md).
+> For a more detailed manual setup guide, see [LOCAL\_SETUP.md](LOCAL_SETUP).
 
 ## Contributor License Agreement (CLA)
 
@@ -94,7 +95,7 @@ We require all contributors to sign a Contributor License Agreement before their
 
 > I have read the CLA Document and I hereby sign the CLA
 
-You only need to sign once — it applies to all future contributions. Read the full [CLA here](CLA.md).
+You only need to sign once — it applies to all future contributions. Read the full [CLA here](CLA).
 
 ## Contribution Workflow
 
@@ -116,10 +117,10 @@ You only need to sign once — it applies to all future contributions. Read the 
 
 ## Architecture Notes
 
-- **Monolith server** — Express serves both the API and the Vite-powered React frontend on **port 5001**
-- **Hybrid storage** — Uses PostgreSQL for structured data and MongoDB for analytics
-- **Firebase (optional)** — Used for authentication; the app runs without it (auth features disabled)
-- **OpenAI (optional)** — Powers AI features; the app runs without it
+*   **Monolith server** — Express serves both the API and the Vite-powered React frontend on **port 5001**
+*   **Hybrid storage** — Uses PostgreSQL for structured data and MongoDB for analytics
+*   **Firebase (optional)** — Used for authentication; the app runs without it (auth features disabled)
+*   **OpenAI (optional)** — Powers AI features; the app runs without it
 
 ## Coding Style
 
@@ -129,19 +130,19 @@ This project does not currently have a code formatter (like Prettier) or a linte
 
 If you find a bug, please create an issue on GitHub. Include:
 
-- A clear and descriptive title
-- Steps to reproduce the bug
-- Any relevant error messages or screenshots
+*   A clear and descriptive title
+*   Steps to reproduce the bug
+*   Any relevant error messages or screenshots
 
 ## Suggesting Enhancements
 
 If you have an idea for an enhancement, please create an issue on GitHub. Include:
 
-- A clear and descriptive title
-- A description of the enhancement and the problem it solves
+*   A clear and descriptive title
+*   A description of the enhancement and the problem it solves
 
 ## Additional Resources
 
-- [A guide to contributing to open source](https://opensource.guide/)
+*   [A guide to contributing to open source](https://opensource.guide/)
 
 Thank you for your interest in contributing to this project!
