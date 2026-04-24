@@ -38,18 +38,22 @@ But that's not all — the **🌟 top contributor** will also earn a spot as one
 The fastest way to get a development environment running — no Node.js install required.
 
 1.  **📦 Fork and clone the repository:**
+
     ```bash
     git clone https://github.com/your-username/PersonalLearningPro.git
     cd PersonalLearningPro
     ```
 
 2.  **⚙️ Set up environment variables:**
+
     ```bash
     cp .env.example .env
     ```
+
     Edit `.env` with your credentials. All variables are optional — see [README.md](README#-environment-variables) for details.
 
 3.  **🏗️ Build and run:**
+
     ```bash
     docker compose build
     docker compose up
@@ -64,23 +68,28 @@ The fastest way to get a development environment running — no Node.js install 
 Requires **Node.js v18+** and **npm**.
 
 1.  **📦 Fork and clone the repository:**
+
     ```bash
     git clone https://github.com/your-username/PersonalLearningPro.git
     cd PersonalLearningPro
     ```
 
 2.  **📦 Install dependencies:**
+
     ```bash
     npm install
     ```
 
 3.  **⚙️ Set up environment variables:**
+
     ```bash
     cp .env.example .env
     ```
+
     Edit `.env` with your credentials (all optional).
 
 4.  **🚀 Start the development server:**
+
     ```bash
     npm run dev
     ```

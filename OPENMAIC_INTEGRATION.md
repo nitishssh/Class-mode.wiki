@@ -32,6 +32,7 @@ The integration is powered by:
 ### Prerequisites
 
 1.  Clone the arena-learning repository:
+
     ```bash
     cd ~/Downloads
     git clone https://github.com/NitishKumar-ai/arena-learning
@@ -39,6 +40,7 @@ The integration is powered by:
     ```
 
 2.  Install dependencies:
+
     ```bash
     # Install IniClaw dependencies
     cd ini_claw

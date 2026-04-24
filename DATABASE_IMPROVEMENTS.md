@@ -154,8 +154,8 @@ Created `server/lib/db-utils.ts` with helper functions:
 #### Pagination Helper
 
 ```typescript
-getPaginationParams(options)
-createPaginatedResult(data, total, page, limit)
+getPaginationParams(options);
+createPaginatedResult(data, total, page, limit);
 ```
 
 *   Consistent pagination across all endpoints
@@ -165,7 +165,7 @@ createPaginatedResult(data, total, page, limit)
 #### Query Monitor
 
 ```typescript
-const monitor = new QueryMonitor('operation-name');
+const monitor = new QueryMonitor("operation-name");
 // ... perform query
 monitor.end(recordCount);
 ```
@@ -177,7 +177,7 @@ monitor.end(recordCount);
 #### Batch Operations
 
 ```typescript
-await batchOperation(items, operation, batchSize)
+await batchOperation(items, operation, batchSize);
 ```
 
 *   Process large datasets in chunks
@@ -187,7 +187,7 @@ await batchOperation(items, operation, batchSize)
 #### Retry Helper
 
 ```typescript
-await retryOperation(operation, maxRetries, delayMs)
+await retryOperation(operation, maxRetries, delayMs);
 ```
 
 *   Automatic retry for transient failures
@@ -292,11 +292,13 @@ WITH compaction = {'class': 'TimeWindowCompactionStrategy'}
 ### For Existing Deployments
 
 1.  **Backup your database** before applying changes
+
     ```bash
     mongodump --uri="$MONGODB_URL" --out=backup-$(date +%Y%m%d)
     ```
 
 2.  **Update code** by pulling latest changes
+
     ```bash
     git pull origin main
     npm install
@@ -311,6 +313,7 @@ WITH compaction = {'class': 'TimeWindowCompactionStrategy'}
     *   Add any missing configuration
 
 5.  **Test health endpoints**
+
     ```bash
     curl http://localhost:5001/api/health
     curl http://localhost:5001/api/health/detailed
@@ -386,22 +389,22 @@ WITH compaction = {'class': 'TimeWindowCompactionStrategy'}
 
 ```typescript
 // Test pagination
-test('pagination returns correct page', async () => {
+test("pagination returns correct page", async () => {
   const result = await getPaginatedUsers({ page: 2, limit: 10 });
   expect(result.pagination.page).toBe(2);
   expect(result.data.length).toBeLessThanOrEqual(10);
 });
 
 // Test retry logic
-test('retries on transient failure', async () => {
+test("retries on transient failure", async () => {
   let attempts = 0;
   const result = await retryOperation(async () => {
     attempts++;
-    if (attempts < 3) throw new Error('Transient');
-    return 'success';
+    if (attempts < 3) throw new Error("Transient");
+    return "success";
   });
   expect(attempts).toBe(3);
-  expect(result).toBe('success');
+  expect(result).toBe("success");
 });
 ```
 
@@ -409,14 +412,14 @@ test('retries on transient failure', async () => {
 
 ```typescript
 // Test health endpoints
-test('health endpoint returns database status', async () => {
-  const response = await request(app).get('/api/health');
+test("health endpoint returns database status", async () => {
+  const response = await request(app).get("/api/health");
   expect(response.status).toBe(200);
   expect(response.body.databases.mongodb.connected).toBe(true);
 });
 
 // Test TTL indexes
-test('expired sessions are automatically deleted', async () => {
+test("expired sessions are automatically deleted", async () => {
   const session = await createSession({ expiresAt: new Date(Date.now() - 1000) });
   await sleep(2000); // Wait for TTL to kick in
   const found = await getSession(session.id);
