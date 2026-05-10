@@ -105,9 +105,7 @@ Authorization: Bearer <jwt>
 
 ```json
 {
-  "classrooms": [
-    { "id": 1, "topic": "Quantum Physics", "status": "ready", "createdAt": "..." }
-  ],
+  "classrooms": [{ "id": 1, "topic": "Quantum Physics", "status": "ready", "createdAt": "..." }],
   "total": 1
 }
 ```
@@ -166,13 +164,13 @@ It provides:
 
 ### Gateway Routes
 
-| Route | Purpose | Timeout |
-|---|---|---|
-| `GET /health` | Health check | — |
-| `POST /classroom/generate` | Full lesson generation | 5 min |
-| `POST /classroom/quiz` | Quiz-only generation | 2 min |
-| `POST /classroom/slides` | Slides-only generation | 2 min |
-| `POST /tutor/chat` | Real-time tutor chat | 1 min |
+| Route                      | Purpose                | Timeout |
+| -------------------------- | ---------------------- | ------- |
+| `GET /health`              | Health check           | —       |
+| `POST /classroom/generate` | Full lesson generation | 5 min   |
+| `POST /classroom/quiz`     | Quiz-only generation   | 2 min   |
+| `POST /classroom/slides`   | Slides-only generation | 2 min   |
+| `POST /tutor/chat`         | Real-time tutor chat   | 1 min   |
 
 ### Running Locally
 
@@ -183,16 +181,16 @@ BRIDGE_SECRET=<your-secret> INICLAW_PORT=7070 node gateway.js
 
 ### Environment Variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `BRIDGE_SECRET` | *(required)* | Bearer token for auth |
-| `INICLAW_PORT` | `7070` | Port to listen on |
-| `INICLAW_MAX_CONCURRENT` | `3` | Max simultaneous LLM calls |
-| `INICLAW_MAX_BODY_MB` | `4` | Max request body size |
-| `INICLAW_MAX_OUTPUT_MB` | `32` | Max LLM response size |
-| `OPENAI_API_KEY` | — | OpenAI provider |
-| `GOOGLE_API_KEY` | — | Gemini provider (tried first) |
-| `ANTHROPIC_API_KEY` | — | Anthropic provider (fallback) |
+| Variable                 | Default      | Description                   |
+| ------------------------ | ------------ | ----------------------------- |
+| `BRIDGE_SECRET`          | *(required)* | Bearer token for auth         |
+| `INICLAW_PORT`           | `7070`       | Port to listen on             |
+| `INICLAW_MAX_CONCURRENT` | `3`          | Max simultaneous LLM calls    |
+| `INICLAW_MAX_BODY_MB`    | `4`          | Max request body size         |
+| `INICLAW_MAX_OUTPUT_MB`  | `32`         | Max LLM response size         |
+| `OPENAI_API_KEY`         | —            | OpenAI provider               |
+| `GOOGLE_API_KEY`         | —            | Gemini provider (tried first) |
+| `ANTHROPIC_API_KEY`      | —            | Anthropic provider (fallback) |
 
 At least one LLM API key must be set.
 
@@ -218,12 +216,12 @@ Network access for IniClaw agents is defined in `features/ai-classroom/ini_claw/
 
 ```yaml
 network_policies:
-  - host: api.openai.com         # OpenAI
-  - host: generativelanguage.googleapis.com  # Gemini
-  - host: api.anthropic.com      # Anthropic
+  - host: api.openai.com # OpenAI
+  - host: generativelanguage.googleapis.com # Gemini
+  - host: api.anthropic.com # Anthropic
 
 filesystem_policies:
-  - path: .classroom-cache       # audit log + artifacts
+  - path: .classroom-cache # audit log + artifacts
     mode: rw
 ```
 
