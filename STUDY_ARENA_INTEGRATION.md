@@ -2,8 +2,6 @@
 
 This document describes the AI Classroom feature in PersonalLearningPro, powered by the native Study Arena engine and the IniClaw LLM gateway.
 
-> **Migration note:** The original OpenMAIC external bridge (`/api/openmaic/*`) has been retired and replaced by a fully native implementation. All `/api/openmaic/*` routes now return `410 Gone`. Use `/api/ai-classroom/*` instead.
-
 ## Overview
 
 The Study Arena generates immersive, multi-agent AI classroom experiences entirely within the PersonalLearningPro server stack. No external process or Docker container is required for classroom generation.
