@@ -79,13 +79,13 @@ The application will be available at: **<http://localhost:5001>**
 
 ## Project Structure
 
-| Directory                | Description                                       |
-| ------------------------ | ------------------------------------------------- |
-| `client/src/`            | React frontend (Vite)                             |
-| `server/routes/auth.ts`  | Local and Workspace Auth logic                    |
-| `server/lib/pg-queries.ts`| PostgreSQL data access layer                      |
-| `server/storage.ts`      | Legacy/MongoDB storage abstraction                |
-| `scripts/pg-schema.sql`  | PostgreSQL database schema                        |
+| Directory                  | Description                        |
+| -------------------------- | ---------------------------------- |
+| `client/src/`              | React frontend (Vite)              |
+| `server/routes/auth.ts`    | Local and Workspace Auth logic     |
+| `server/lib/pg-queries.ts` | PostgreSQL data access layer       |
+| `server/storage.ts`        | Legacy/MongoDB storage abstraction |
+| `scripts/pg-schema.sql`    | PostgreSQL database schema         |
 
 ## Troubleshooting
 

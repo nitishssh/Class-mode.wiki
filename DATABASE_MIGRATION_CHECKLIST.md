@@ -359,7 +359,7 @@ See full plan in [AUTH\_DB\_UPGRADE\_PLAN.md](AUTH_DB_UPGRADE_PLAN).
 *   \[x] `scripts/pg-backfill-users.ts` created (batched cursor, idempotent, reconciliation report)
 *   \[ ] Run `npx tsx scripts/pg-backfill-users.ts`
 *   \[ ] Confirm delta = 0 in backfill output
-*   \[ ] Record: Backfill date \_\_\_\_\_\_\_\_ / Performed by \_\_\_\_\_\_\_\_ / Delta \_\_\_\_\_\_\_\_
+*   \[ ] Record: Backfill date **\_\_\_\_** / Performed by **\_\_\_\_** / Delta **\_\_\_\_**
 
 ### Phase 8 — Migrate Auth Lookups to PostgreSQL ✅
 
