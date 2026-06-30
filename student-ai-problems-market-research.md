@@ -59,16 +59,16 @@ This is the #1 documented harm, and **students themselves now admit it.**
 
 These are the patterns research shows *protect* learning. They are your product spec:
 
-| Pattern | Evidence | What it means |
-|---|---|---|
-| **Controlled > on-demand help** | 64% vs 30% learning gains | Don't give answers on tap. Gate help behind an attempt. |
-| **Rate-limiting / delay before hints** | Preserves productive struggle | e.g. require a 30s think / first attempt before a hint unlocks. |
-| **Multi-level hints requiring reflection** | Successful ITS pattern | Nudge → strategy → worked step. Never jump to the answer. |
-| **Attention signals, not solutions** | Reduces over-reliance | Flag *where* to think ("check your second step"), don't fix it. |
-| **Learning-process visibility** | Reduced engagement = early warning | Track *effort/process*, not just scores. Show teachers who's offloading. |
-| **Context-anchored tutoring** | Anchored in student's own artifacts | Tutor works on the student's actual problem/draft, not generic Q\&A. |
-| **Human-in-the-loop** | Quality + trust | Teacher sees and can steer AI interactions. |
-| **Vernacular / multilingual** | Removes the structural filter | Explain in the student's language; assess in the target language. |
+| Pattern                                    | Evidence                            | What it means                                                            |
+| ------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------------ |
+| **Controlled > on-demand help**            | 64% vs 30% learning gains           | Don't give answers on tap. Gate help behind an attempt.                  |
+| **Rate-limiting / delay before hints**     | Preserves productive struggle       | e.g. require a 30s think / first attempt before a hint unlocks.          |
+| **Multi-level hints requiring reflection** | Successful ITS pattern              | Nudge → strategy → worked step. Never jump to the answer.                |
+| **Attention signals, not solutions**       | Reduces over-reliance               | Flag *where* to think ("check your second step"), don't fix it.          |
+| **Learning-process visibility**            | Reduced engagement = early warning  | Track *effort/process*, not just scores. Show teachers who's offloading. |
+| **Context-anchored tutoring**              | Anchored in student's own artifacts | Tutor works on the student's actual problem/draft, not generic Q\&A.      |
+| **Human-in-the-loop**                      | Quality + trust                     | Teacher sees and can steer AI interactions.                              |
+| **Vernacular / multilingual**              | Removes the structural filter       | Explain in the student's language; assess in the target language.        |
 
 ***
 
@@ -141,7 +141,4 @@ Three pillars, all buildable on what you already have:
 *   NBC News, *To avoid AI-cheating accusations, students turn to AI*: https://www.nbcnews.com/tech/internet/college-students-ai-cheating-detectors-humanizers-rcna253878
 *   Feedough, *AI Cheating Statistics 2026* (ACU/Turnitin reversal): https://www.feedough.com/ai-cheating-statistics/
 *   PrepXa, *AI in EdTech India: Market Growth & 2026 Exam Prep*: https://prepxa.com/blog/ai/ai-in-edtech-india-market-growth-2026-exam-prep
-*   *The cognitive paradox of AI in education* (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC12036037/
-    </content>
-
-</invoke>
+*   *The cognitive paradox of AI in education* (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC12036037/ </content> </invoke>

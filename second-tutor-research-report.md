@@ -29,17 +29,17 @@ The goal — *a second tutor that builds understanding, not a chatbot that hands
 
 ### Comparison of notable tools
 
-| Tool | Category | "Tutor" mechanism | Notes |
-|---|---|---|---|
-| **Khanmigo** (Khan Academy) | Socratic tutor + teacher assistant | Refuses answers; "what have you tried?"; step hints | ~$4/mo; **free for US teachers** (Microsoft-funded); 40k→700k→~1M users |
-| **Synthesis Tutor** | Voice Socratic math tutor (K-5) | Real-time voice dialogue, visual manipulatives, coaches through mistakes | Narrow (K-5 math), consumer/homeschool |
-| **Squirrel AI** | Adaptive mastery | 10,000+ knowledge points, diagnoses gaps, routes next item | RCT gains > expert human teachers; drill-oriented, China-centric |
-| **Google LearnLM / Gemini for Education** | Pedagogically-tuned LLM + Guided Learning mode | "Pedagogical instruction following"; goes beyond the answer | Now a *toggle on a general model* others can build on |
-| **MagicSchool (Raina)** | Teacher platform + student tools | 80+ tools, teacher monitoring | 5M teachers/160 countries; FERPA/COPPA/SOC 2 |
-| **Amira Learning** | Adaptive **reading** tutor | Listens to oral reading, micro-tutoring, dyslexia screener | Effect size 0.40 (~2× typical tutoring); enterprise/district |
-| **Photomath / MS Math Solver** | Step-by-step **solver** | Animated worked steps | Fundamentally gives the answer — cheating risk, not Socratic |
-| **Quizlet AI** | Adaptive practice | Learn mode adapts in real time | **Q-Chat tutor discontinued June 2025**; now study aids |
-| **Brisk Teaching** | Teacher Chrome extension | Turns any web resource into activities; teacher-approved feedback | Teacher-centric |
+| Tool                                      | Category                                       | "Tutor" mechanism                                                        | Notes                                                                   |
+| ----------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| **Khanmigo** (Khan Academy)               | Socratic tutor + teacher assistant             | Refuses answers; "what have you tried?"; step hints                      | ~$4/mo; **free for US teachers** (Microsoft-funded); 40k→700k→~1M users |
+| **Synthesis Tutor**                       | Voice Socratic math tutor (K-5)                | Real-time voice dialogue, visual manipulatives, coaches through mistakes | Narrow (K-5 math), consumer/homeschool                                  |
+| **Squirrel AI**                           | Adaptive mastery                               | 10,000+ knowledge points, diagnoses gaps, routes next item               | RCT gains > expert human teachers; drill-oriented, China-centric        |
+| **Google LearnLM / Gemini for Education** | Pedagogically-tuned LLM + Guided Learning mode | "Pedagogical instruction following"; goes beyond the answer              | Now a *toggle on a general model* others can build on                   |
+| **MagicSchool (Raina)**                   | Teacher platform + student tools               | 80+ tools, teacher monitoring                                            | 5M teachers/160 countries; FERPA/COPPA/SOC 2                            |
+| **Amira Learning**                        | Adaptive **reading** tutor                     | Listens to oral reading, micro-tutoring, dyslexia screener               | Effect size 0.40 (~2× typical tutoring); enterprise/district            |
+| **Photomath / MS Math Solver**            | Step-by-step **solver**                        | Animated worked steps                                                    | Fundamentally gives the answer — cheating risk, not Socratic            |
+| **Quizlet AI**                            | Adaptive practice                              | Learn mode adapts in real time                                           | **Q-Chat tutor discontinued June 2025**; now study aids                 |
+| **Brisk Teaching**                        | Teacher Chrome extension                       | Turns any web resource into activities; teacher-approved feedback        | Teacher-centric                                                         |
 
 **Industry shift:** standalone "answer apps" are dying/consolidating — Socratic folded into Google Lens (Oct 2024), Quizlet Q-Chat killed (June 2025), Photomath acquired by Google. Platforms win; teacher-productivity tools (MagicSchool, Brisk) adopt fastest, student tutoring follows behind privacy gating.
 
@@ -95,16 +95,16 @@ A tutor is one interlocking system. The pieces, each with how to implement:
 
 ### Agent roster + model assignment
 
-| Agent | Role | Model (Claude 4.x) | Why |
-|---|---|---|---|
-| **Orchestrator / Tutor** | Owns dialogue, Socratic policy, decides which workers to call, **sole state writer** | **Opus 4.8** (effort `high`) | Pedagogy + judgment core; long-horizon coherence |
-| **Learner-Model / Knowledge-Tracing** | Infers per-concept mastery deltas from each exchange | **Haiku 4.5** / Sonnet 4.6 | Structured, cheap, frequent (strict JSON) |
-| **Content / Curriculum (RAG)** | Retrieves syllabus-aligned material (pgvector) | Haiku 4.5 (query-shaping) | Constrains to instructor content, curbs hallucination |
-| **Assessment / Quiz** | Generates formative checks; grades; locates the *specific* mistake | **Sonnet 4.6** (grade), Haiku (gen) | Grading needs reliability |
-| **Hint / Scaffolding** | **Graduated** hints (nudge → strategy → worked step), never the answer | **Sonnet 4.6** | Core "scaffold on low mastery" path |
-| **Verifier / Fact-Check** | Catches hallucinations; **re-runs math** via code execution | **Sonnet 4.6** + code tool | Fresh-context verifier beats self-critique |
-| **Planner / Study-Coach** | SM-2/FSRS spaced-repetition scheduling, study plan | **Haiku 4.5** | Mostly deterministic arithmetic; LLM narrates |
-| **Safety / Guardrail** | Age-appropriate; **blocks answer-giving on graded work**; PII | **Haiku 4.5** + rules | "No answers on graded work" is a product rule, not a model default |
+| Agent                                 | Role                                                                                 | Model (Claude 4.x)                  | Why                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------- | ------------------------------------------------------------------ |
+| **Orchestrator / Tutor**              | Owns dialogue, Socratic policy, decides which workers to call, **sole state writer** | **Opus 4.8** (effort `high`)        | Pedagogy + judgment core; long-horizon coherence                   |
+| **Learner-Model / Knowledge-Tracing** | Infers per-concept mastery deltas from each exchange                                 | **Haiku 4.5** / Sonnet 4.6          | Structured, cheap, frequent (strict JSON)                          |
+| **Content / Curriculum (RAG)**        | Retrieves syllabus-aligned material (pgvector)                                       | Haiku 4.5 (query-shaping)           | Constrains to instructor content, curbs hallucination              |
+| **Assessment / Quiz**                 | Generates formative checks; grades; locates the *specific* mistake                   | **Sonnet 4.6** (grade), Haiku (gen) | Grading needs reliability                                          |
+| **Hint / Scaffolding**                | **Graduated** hints (nudge → strategy → worked step), never the answer               | **Sonnet 4.6**                      | Core "scaffold on low mastery" path                                |
+| **Verifier / Fact-Check**             | Catches hallucinations; **re-runs math** via code execution                          | **Sonnet 4.6** + code tool          | Fresh-context verifier beats self-critique                         |
+| **Planner / Study-Coach**             | SM-2/FSRS spaced-repetition scheduling, study plan                                   | **Haiku 4.5**                       | Mostly deterministic arithmetic; LLM narrates                      |
+| **Safety / Guardrail**                | Age-appropriate; **blocks answer-giving on graded work**; PII                        | **Haiku 4.5** + rules               | "No answers on graded work" is a product rule, not a model default |
 
 **Cost shape:** one capable model (Opus 4.8) on the orchestrator; reliable mid-model (Sonnet 4.6) where correctness matters (grade/hint/verify); cheap fast model (Haiku 4.5) on high-frequency structured agents.
 
